@@ -1,0 +1,25 @@
+# Prospera.events
+
+> Aggregated calendar of upcoming events in Próspera and on the island of Roatán, Honduras — networking, scuba, yoga, conferences, markets, and more. All times are Honduras local (UTC-6).
+
+This site collects, deduplicates, and standardizes events from many sources (Prospera.place listings, Facebook, Eventbrite, community calendars) into a single chronological calendar with timeline, week, month, day, agenda, and table views.
+
+## Pages
+
+- [Home — chronological event calendar](/): All upcoming events in Próspera and Roatán.
+- [Submit an event](/submit): Anyone can submit an event by URL, by pasting details, or manually.
+
+## Machine-readable feeds
+
+- [Server-rendered HTML feed of all upcoming events](https://prospera.events/events-feed)
+- [JSON feed](https://prospera.events/events-feed?format=json)
+- [Schema.org JSON-LD feed](https://prospera.events/events-feed?format=jsonld)
+- [Sitemap (dynamic, includes every event detail page)](https://prospera.events/sitemap.xml)
+- [RSS 2.0 feed](https://prospera.events/rss.xml)
+- [iCalendar subscription](https://prospera.events/calendar-ics/Prospera.Events.ics)
+- [Upcoming events JSON API](https://prospera.events/api/upcoming)
+
+## Optional
+
+- [Bitcoin District Prospera (publisher)](https://thebitcoindistrict.com)
+- [Prospera.Place (community directory)](https://prospera.place)

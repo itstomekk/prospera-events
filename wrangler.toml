@@ -1,0 +1,20 @@
+# Cloudflare Pages project: static Vite build + Pages Functions in ./functions
+name = "prospera-events"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+
+# Plain vars live here: with a wrangler.toml, Pages drops dashboard plain-text vars on deploy (secrets survive).
+[vars]
+# Where Prospera.Place event listings are read from (one value to change at Place cutover):
+#  - a supabase.co URL: the old Place backend, read with the PLACE_SUPABASE_KEY secret (publishable key)
+#  - any other URL: the new Place API, called as <url>?category=events
+PLACE_LISTINGS_URL = "https://cwhrvvqpkmqcdkpyqktv.supabase.co"
+SITE_URL = "https://prospera.events"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "prospera-events"
+database_id = "76403075-88f9-4c18-924e-0b3c7b900d3f"
+
+[ai]
+binding = "AI"

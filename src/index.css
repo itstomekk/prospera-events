@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand palette (Prospera.events)
+       bg #F7F4EF · ink #111820 · red #FF1E0A · emerald #00A878 · jungle #0B6B4F
+       amber #FFC400 · gold #F5A800 · blue #008CFF · teal #00B8A9 · mist #E6EAED */
+    --background: 36 33% 95%;
+    --foreground: 213 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 30% 10%;
+
+    --primary: 4 100% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 30% 10%;
+    --secondary-foreground: 36 33% 95%;
+
+    --muted: 207 13% 92%;
+    --muted-foreground: 213 15% 38%;
+
+    --accent: 162 100% 33%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 100% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 207 13% 86%;
+    --input: 207 13% 86%;
+    --ring: 4 100% 52%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 213 30% 10%;
+    --sidebar-foreground: 36 33% 95%;
+    --sidebar-primary: 4 100% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 25% 18%;
+    --sidebar-accent-foreground: 36 33% 95%;
+    --sidebar-border: 213 25% 22%;
+    --sidebar-ring: 4 100% 52%;
+  }
+
+  .dark {
+    --background: 213 30% 8%;
+    --foreground: 36 33% 95%;
+
+    --card: 213 25% 12%;
+    --card-foreground: 36 33% 95%;
+
+    --popover: 213 25% 12%;
+    --popover-foreground: 36 33% 95%;
+
+    --primary: 4 100% 58%;
+    --primary-foreground: 213 30% 8%;
+
+    --secondary: 36 33% 95%;
+    --secondary-foreground: 213 30% 10%;
+
+    --muted: 213 20% 18%;
+    --muted-foreground: 213 12% 65%;
+
+    --accent: 162 100% 38%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 4 100% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 213 20% 20%;
+    --input: 213 20% 20%;
+    --ring: 4 100% 58%;
+
+    --sidebar-background: 213 30% 6%;
+    --sidebar-foreground: 36 33% 95%;
+    --sidebar-primary: 4 100% 58%;
+    --sidebar-primary-foreground: 213 30% 8%;
+    --sidebar-accent: 213 20% 15%;
+    --sidebar-accent-foreground: 36 33% 95%;
+    --sidebar-border: 213 20% 18%;
+    --sidebar-ring: 4 100% 58%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .font-display {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .font-event-title {
+    font-family: 'Sora', 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+}

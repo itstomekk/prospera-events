@@ -1,0 +1,42 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# AI agents / LLM crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+# Sitemap (dynamic, includes every upcoming event page)
+Sitemap: https://prospera.events/sitemap.xml
+
+# Machine-readable event feeds (server-rendered, no JS required)
+# HTML + JSON + JSON-LD: https://prospera.events/events-feed
+# RSS 2.0:               https://prospera.events/rss.xml
+# iCalendar:             https://prospera.events/calendar-ics/Prospera.Events.ics
+# JSON API:              https://prospera.events/api/upcoming

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowImportingTsExtensions": false
+  },
+  "include": ["./**/*.ts", "../server/**/*.ts", "../src/lib/hn-time.ts", "../src/lib/merge-events.ts", "../src/lib/event-derive.ts", "../src/lib/event-slug.ts", "../src/components/events/types.ts"]
+}

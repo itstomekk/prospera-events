@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <title>Prospera.events — Roatán Event Calendar</title>
+    <meta name="description" content="Aggregated calendar of upcoming events in Próspera and Roatán, Honduras — networking, scuba, yoga, conferences, markets, and more.">
+    <meta name="keywords" content="events in Prospera, events on Roatan, Roatan events calendar, Próspera ZEDE events, things to do Roatan, Roatan networking, Roatan yoga, Roatan scuba diving, concerts Roatan, Honduras Bay Islands events, Roatan conferences, Roatan markets">
+    <meta name="author" content="Bitcoin District Prospera" />
+
+    <!-- Machine-readable feed for SEO bots and AI agents -->
+    <link rel="alternate" type="text/html" title="All upcoming events (server-rendered)" href="/events-feed" />
+    <link rel="alternate" type="application/json" title="All upcoming events (JSON)" href="/events-feed?format=json" />
+    <link rel="alternate" type="application/ld+json" title="All upcoming events (Schema.org JSON-LD)" href="/events-feed?format=jsonld" />
+    <link rel="alternate" type="application/rss+xml" title="Prospera.events — Upcoming events (RSS)" href="/rss.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Prospera.events — Roatán Event Calendar" />
+    <meta property="og:description" content="Aggregated calendar of upcoming events in Próspera and Roatán, Honduras.">
+    <meta property="og:image" content="https://prospera.events/og-image.png?v=1">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Prospera.events — Roatán Event Calendar" />
+    <meta name="twitter:description" content="Aggregated calendar of upcoming events in Próspera and Roatán, Honduras.">
+    <meta name="twitter:image" content="https://prospera.events/og-image.png?v=1">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Prospera.events",
+      "url": "https://prospera.events/",
+      "description": "Aggregated calendar of upcoming events in Próspera and Roatán, Honduras.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Bitcoin District Prospera",
+        "url": "https://thebitcoindistrict.com"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://prospera.events/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Prospera.events",
+      "url": "https://prospera.events/",
+      "logo": "https://prospera.events/favicon.png",
+      "sameAs": [
+        "https://thebitcoindistrict.com",
+        "https://prospera.place"
+      ]
+    }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>Prospera.events — Upcoming Events in Roatán, Honduras</h1>
+      <p>This calendar requires JavaScript. For a fully readable version of all upcoming events, see the
+        <a href="/events-feed">server-rendered events feed</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- GoatCounter: privacy-friendly, cookie-free analytics -->
+    <script data-goatcounter="https://prosperaevents21.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
+  </body>
+</html>
