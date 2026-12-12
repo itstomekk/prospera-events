@@ -1,24 +1,41 @@
-# Prospera.events migration handoff
+# Prospera.events migration handoff (2026-12-11)
 
-Status: PARTIAL, blocked by Lovable's free-plan MCP database action limit. No migration, repo, Pages project, D1 database, or new API has been created. The old site remains live at https://prospera.events; no DNS or Lovable settings were changed.
+Status: DONE. The new site is built, seeded and verified. Two things still need Tomek: email secrets (only needed for sign-in links) and approval to switch the domain. https://prospera.events still runs on Lovable. No DNS or Lovable setting was changed.
 
-## Inventory and verified work
+- Repo: https://github.com/itstomekk/prospera-events (public, MIT). Each push to main deploys through GitHub Actions. First run was green: https://github.com/itstomekk/prospera-events/actions/runs/48933670451
+- Site: https://prospera-events.pages.dev
+- D1: prospera-events, id 76403075-88f9-4c18-924e-0b3c7b900d3f
+- Row counts, old Lovable dump vs new D1 (all match): events 280/280, event_audit_log 52/52, scrape_logs 34/34, sources 8/8. There were no auth users or storage buckets.
+- Public API for Prospera.place: https://prospera-events.pages.dev/api/upcoming. After cutover it moves to https://prospera.events/api/upcoming. CORS allows prospera.place, www.prospera.place and prospera-place.pages.dev. It is documented in README.md and ../lovable-migration/briefs/prospera-events-api.md.
 
-- Fresh source export: `../lovable-migration/export/prospera-events/code/`, 135 of 138 files originally exported. All three missing binary files were recovered from the old site and are listed in `../lovable-migration/export/prospera-events/binaries-report.json`.
-- Source table inventory at export: events 280, event_audit_log 52, scrape_logs 34, sources 8. These are inventory counts, not verified dumps. D1 counts: unavailable, no database exists.
-- `dump_rows.py prospera-events` returned the Lovable free-plan database action limit; the server said retry in 46 minutes. No table dumps were created. Source policies limit public events to published rows and do not permit public access to audit or scrape logs; the public API cannot replace a full dump.
-- Old site returned HTTP 200. Its existing temporary feed `https://pjqduacdajzghetetegf.supabase.co/functions/v1/events-feed?format=json` returned HTTP 200 with an events array, count 19, and `Access-Control-Allow-Origin: *` for the Prospera.Place origin. This is the old Supabase feed, not the requested new migration endpoint. It may be useful as an interim read-only integration but remains dependent on Lovable.
-- Exported npm lockfile is inconsistent with package.json: `npm ci` failed. An alternative `npm install --no-package-lock --no-audit --no-fund` timed out after five minutes, and Vite was not installed; no build was verified.
-- Cloudflare inventory showed no `prospera-events` D1 or Pages project. GitHub repo lookup found no `itstomekk/prospera-events` repo. GitHub Actions, D1 seeding, route tests and screenshot comparisons have not run.
+## What was replaced and how
+- Database: Supabase Postgres is now D1 with the same table and column names. Lovable's own functions became Pages Functions in functions/ and server/.
+- Auth: the old /admin and its functions had no login. Anyone could edit, publish or delete events. Admin now needs a password and gets a 12-hour session cookie that ends on sign-out. Scripts can use the x-admin-key header instead. Once email is set, a one-time link can also be emailed.
+- AI: the Lovable AI gateway was replaced by Workers AI (llama-3.3-70b). Submit-page parsing, the scraper and duplicate finding were all tested working.
+- Scraping: Firecrawl was replaced by a plain fetch plus Workers AI, run from /admin. A test scrape added 25 events, which were then removed. 7 of 8 sources load. Perplexity returns 403 to bots.
+- Email: Resend. Nothing is sent until the secrets below are set.
+- Feeds: ICS, RSS, events-feed (HTML/JSON/JSON-LD) and sitemap now come from the site itself, not Supabase. The view counter is /api/event-view, rate-limited per IP.
 
-## Remaining implementation
+## Verification
+- ops/check_api.py: 68/68 checks passed against the Actions deploy. Covers pages, /tv, /tvroatan, feeds, API, CORS, admin auth and the submit rules.
+- Firefox screenshots, desktop and mobile, old vs new. /, /submit, /tv, /tvroatan and the event page are pixel-identical. Only /admin differs, on purpose: it has a sign-in screen and now shows unpublished events and scrape logs, which the old one could not read.
+- Removed: Lovable badge and dev tools. Added a new og-image.png.
 
-Resume from `PLAN.md` and the full instructions in `../lovable-migration/briefs/COMMON.md` and `prospera-events.md`. No auth, email, AI, storage, scraping, counter or frontend backend replacements have been implemented. The exported app also reads the Prospera.Place listings feed; coordinate that dependency with its migration worker. Protect admin operations, unpublished records, audit logs and scrape logs server-side. Ensure the upcoming-events feed exposes only approved public fields and supports recurring events correctly.
+## Not done yet
+- Sign-in links by email need email secrets. Password sign-in works.
+- No scheduled scraping. That needs a separate Cron Worker; for now use Scrape All in /admin.
+- Place listings are still read from the old Prospera.place Supabase (PLACE_LISTINGS_URL in wrangler.toml, key in secret PLACE_SUPABASE_KEY). Point it at the new Place API once that site moves.
+- Brand: the og-image wordmark says "Prospera.events" but the headline says "Próspera". Tomek should pick one.
 
-No new secrets have been set. As applicable the planned implementation requires Pages secrets `SESSION_SECRET`, `ADMIN_PASSWORD`, `RESEND_API_KEY`, `EMAIL_FROM`. Email and magic links cannot work until email is configured. The scraping replacement needs Workers AI and a protected endpoint; scheduling would need a separate Cron Worker.
+## Secrets
+- Already set on Pages: SESSION_SECRET, ADMIN_PASSWORD, EVENTS_ADMIN_KEY, PLACE_SUPABASE_KEY. Values are in C:\Users\Lenovo\.secrets\prospera-events-*.txt.
+- Tomek must set: RESEND_API_KEY, EMAIL_FROM (a verified sender, e.g. Prospera.events <noreply@prospera.events>) and ADMIN_EMAILS.
+- GitHub Actions: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (already set).
 
-## Domain cutover, only after approval
-
-1. Finish and verify the migration; re-dump and reconcile all changed source data and confirm event ownership/security.
-2. Check domain registrar, expiry, DNS and email records, choose the DNS/zone plan, then attach the verified Pages project to the domain and update the required DNS records without disturbing mail. Remove the domain from Lovable only as needed for the approved switch.
-3. Verify the live domain, API, submissions, feeds, TV routes, SEO and email; keep the old Lovable project available for rollback for two weeks. No cutover has been attempted.
+## Cutover steps (only after approval)
+1. Re-dump events from Lovable and add any events created since 2026-12-11. Rerun ops/seed.py (it only inserts) and ops/counts.py.
+2. Check the registrar, DNS and mail records (MX/SPF/DKIM) for prospera.events so mail keeps working.
+3. In Cloudflare Pages, open prospera-events, go to Custom domains, add prospera.events (and www) and make the DNS changes it shows. Remove the domain from Lovable only as far as the switch needs.
+4. Check the live domain: /, /submit, /tv, /tvroatan, /admin sign-in, /api/upcoming, the feeds and the noindex header (it should be gone on the real domain).
+5. Tell the Prospera.place worker the final URL https://prospera.events/api/upcoming.
+6. Keep the Lovable project and its Supabase for two weeks as a rollback. Old ICS subscribers keep using the old Supabase URL until it goes away.
